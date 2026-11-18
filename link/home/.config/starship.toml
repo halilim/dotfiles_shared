@@ -32,19 +32,20 @@ $character"""
 [git_metrics]
   disabled = false
 
-# Modified https://starship.rs/config/#example-30 to use Nerd Font symbols
 [git_status]
-  conflicted = ' '                     # nf-fa-exclamation
-  ahead      = ' '                     # nf-fa-arrow_up
-  behind     = ' '                     # nf-fa-arrow_down
-  diverged   = '󱡷 '                     # nf-md-diversify
-  up_to_date = ' '                     # nf-fa-check
-  untracked  = ' '                     # nf-fa-question
-  stashed    = ' '                     # nf-fa-box_archive
-  modified   = ' '                     # nf-fa-circle_dot
-  staged     = '[++\($count\)](green) '
-  renamed    = ' '                     # nf-fa-arrow_right
-  deleted    = ' '                     # nf-fa-trash
+  format = '($all_status$ahead_behind)'
+
+  conflicted = '[](red) '                              # nf-fa-exclamation
+  ahead      = '[ $count](blue) '                      # nf-fa-arrow_up
+  behind     = '[ $count](blue) '                      # nf-fa-arrow_down
+  diverged   = '[ $ahead_count  $behind_count](red) '
+  up_to_date = '[](green) '                            # nf-fa-equals
+  untracked  = '[ $count](yellow) '                    # nf-fa-question
+  stashed    = '[](toggle) '                           # nf-fa-box_archive
+  modified   = '[ $count](yellow) '                    # nf-fa-circle_dot
+  staged     = '[ $count](green) '                     # nf-fa-plus
+  renamed    = '[ $count](cyan) '                      # nf-fa-arrow_right
+  deleted    = '[ $count](red) '                       # nf-fa-trash
 
 [hostname]
   ssh_symbol = ' '

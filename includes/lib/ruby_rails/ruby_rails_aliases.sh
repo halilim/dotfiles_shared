@@ -62,7 +62,7 @@ alias rgs="${RAILS_CMD[*]} generate scaffold"
 alias rkan="${RAKE_CMD[*]} annotate --models app/models/model.rb"
 alias rnd="rails new dummy --minimal --skip-active-record --skip-test --skip-git --skip-gemfile"
 alias rnv='rails _7.1.0_ new'
-alias rr="${RAILS_CMD[*]} runner"
+alias rr="${RAILS_CMD[*]} runner 'p '"
 alias {rrf,rrz}="${RAILS_CMD[*]} routes | fzf"
 alias rro="${RAILS_CMD[*]} routes"
 # sed removes trailing whitespace from `Prefix | `

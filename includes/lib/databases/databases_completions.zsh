@@ -18,6 +18,7 @@ function _db_host() {
 compdef '_db_host mysql' mysql_databases
 compdef '_db_host mariadb' mariadb_databases
 compdef '_db_host postgres' postgres_databases
+compdef '_db_host postgres' postgres_version_major
 
 function _db_host_db() {
   # shellcheck disable=SC2034

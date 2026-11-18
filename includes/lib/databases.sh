@@ -90,6 +90,13 @@ function mysql_exec() {
   echo_eval "${args[@]}"
 }
 
+function postgres_version_major() {
+  local host=${1:-127.0.0.1}
+  PG_NO_USER=1 PG_CMD=postgres psql_exec "$host" '' '' -V \
+    | awk '{print $3}' \
+    | cut -d. -f1
+}
+
 function postgres_databases() {
   local host=${1:-127.0.0.1}
   psql_exec "$host" '' '' --list --tuples-only |
@@ -125,9 +132,12 @@ function psql_exec() {
   container=$(docker_host_to_container "$host")
   if [[ $container ]]; then
     args+=(docker exec "$container")
+    if [[ ${DISABLE_TTY:-} ]]; then
+      args+=(-T)
+    fi
   fi
 
-  args+=(psql)
+  args+=("${PG_CMD:-psql}")
 
   if [[ ! $container ]]; then
     args+=(-h "$host")
@@ -137,8 +147,10 @@ function psql_exec() {
     fi
   fi
 
-  local user=${DB_USER:-postgres}
-  args+=(-U "$user")
+  if [[ ! ${PG_NO_USER:-} ]]; then
+    local user=${DB_USER:-postgres}
+    args+=(-U "$user")
+  fi
 
   if [[ $database ]]; then
     args+=(-d "$database")
