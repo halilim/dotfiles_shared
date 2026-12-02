@@ -103,6 +103,7 @@ cellspacing
 certdir
 chacha
 charlock
+chdir
 checkmark
 checkwinsize
 chezmoi
@@ -439,6 +440,7 @@ keymaps
 keyout
 keyrings
 keyserver
+KHTML
 kibibit
 kibibits
 kibibyte
@@ -526,6 +528,7 @@ mkspell
 mktemp
 mktime
 mktmpdir
+mogrify
 monospace
 moreutils
 msapplication
@@ -926,6 +929,7 @@ vsintellicode
 Walkthrough
 webhp
 webmock
+webp
 webpacker
 whitespace
 whoami

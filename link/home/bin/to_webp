@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if [[ ${SET_X:-} ]]; then
+  set -x
+fi
+
+# MacOS Automator:
+# 1. New > Quick Action
+# 2. Receives: Image files
+# 3. Run Shell Script: ~/bin/iterm_tab '' to_webp "$@"
+
+# shellcheck disable=SC1090
+. ~/.bashrc
+
+for img in "$@"; do
+  printf "%s: " "$img"
+  identify -format "%w x %h" "$img"
+  printf '\n'
+done
+
+cmd=(mogrify -format webp -quality 80)
+
+read -rp "Resize: " resize
+if [[ $resize ]]; then
+  cmd+=(-resize "$resize")
+fi
+
+echo_eval "${cmd[@]}" "$@"

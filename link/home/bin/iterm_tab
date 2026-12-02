@@ -17,10 +17,10 @@ function run(argv) {
   const newSession = newTab.currentSession();
   if (argv.length > 0) {
     const dir = argv[0];
-    if (dir != ".") {
+    if (dir && dir != ".") {
       newSession.write({ text: `cd ${quote(dir)}` });
     }
-    const argvRest = argv.slice(1);
+    const argvRest = argv.slice(1).map((arg) => quote(arg));
     newSession.write({
       text: argvRest.join(" "),
       newline: getEnv("NEWLINE") || "YES",
