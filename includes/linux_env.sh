@@ -37,7 +37,7 @@ if [[ -r /etc/lsb-release ]]; then
     fi
 
     POST_INIT_HOOKS+=(
-      "UPDATE_BACKUP_CMDS+=('[[ -e /var/run/reboot-required ]] && sudo reboot')"
+      "UPDATE_BACKUP_CMDS+=('[[ -e /var/run/reboot-required ]] && sudo reboot || true')"
     )
   fi
 fi

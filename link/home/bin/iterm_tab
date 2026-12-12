@@ -1,29 +1,70 @@
 #!/usr/bin/env osascript -l JavaScript
 
 // @ts-ignore
+ObjC.import("stdio");
+
+// @ts-ignore
 const { quote } = Library("jxa_shell.js");
 
 // @ts-ignore
-const { getEnv } = Library("jxa_utils.js");
+const { getEnv, getEnvBool, log } = Library("jxa_utils.js");
 
 /**
  * @param {string[]} argv
  */
 function run(argv) {
-  const iTerm = Application("iTerm");
-  iTerm.includeStandardAdditions = true;
-  const currentWindow = iTerm.currentWindow();
-  const newTab = currentWindow.createTabWithDefaultProfile();
-  const newSession = newTab.currentSession();
+  const dryRun = getEnvBool("DRY_RUN", false);
+  const newLine = getEnvBool("NEWLINE", true);
+
+  let cdCmd = "";
+  let otherCmd = "";
   if (argv.length > 0) {
     const dir = argv[0];
     if (dir && dir != ".") {
-      newSession.write({ text: `cd ${quote(dir)}` });
+      cdCmd = `cd ${quote(dir)}`;
     }
-    const argvRest = argv.slice(1).map((arg) => quote(arg));
-    newSession.write({
-      text: argvRest.join(" "),
-      newline: getEnv("NEWLINE") || "YES",
+
+    const argvRest = argv.slice(1).map(function (arg) {
+      if (arg.startsWith("_safe_")) {
+        arg = arg.slice(6);
+        return arg;
+      } else {
+        return quote(arg);
+      }
     });
+    otherCmd = argvRest.join(" ");
+  }
+
+  if (dryRun) {
+    if (cdCmd) {
+      log(cdCmd);
+    }
+
+    if (otherCmd) {
+      if (newLine) {
+        log(otherCmd);
+      } else {
+        // @ts-ignore
+        $.printf(otherCmd);
+      }
+    }
+  } else {
+    // @ts-ignore
+    const iTerm = Application("iTerm");
+    iTerm.includeStandardAdditions = true;
+    const currentWindow = iTerm.currentWindow();
+    const newTab = currentWindow.createTabWithDefaultProfile();
+    const newSession = newTab.currentSession();
+
+    if (cdCmd) {
+      newSession.write({ text: cdCmd });
+    }
+
+    if (otherCmd) {
+      newSession.write({
+        text: otherCmd,
+        newline: newLine ? "YES" : "NO",
+      });
+    }
   }
 }

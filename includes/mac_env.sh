@@ -45,7 +45,7 @@ UPDATE_BACKUP_CMDS+=(
   'brew update --quiet'
   'brew upgrade --no-ask --quiet' # Removed --greedy because apps auto-download in the background anyway
   "brew unlink node # This gets installed as a dependency, but we're using Node from mise now"
-  'iterm_tab "$DOTFILES_CUSTOM" "# git add/commit/push"'
+  'iterm_tab "$DOTFILES_CUSTOM" _safe_"# git add/commit/push"'
 )
 
 if ! ssh-add -l > /dev/null 2>&1; then

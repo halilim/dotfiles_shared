@@ -4,9 +4,36 @@
  * @param {string} name
  * @returns {string}
  */
+// @ts-ignore
 function getEnv(name) {
+  // @ts-ignore
   const env = $.NSProcessInfo.processInfo.environment.js;
   return name in env ? env[name].js : "";
+}
+
+/**
+ * @param {string} name
+ * @param {boolean} defaultValue
+ * @returns {boolean}
+ */
+// @ts-ignore
+function getEnvBool(name, defaultValue) {
+  const value = getEnv(name).toLowerCase();
+  if (value === "" || value === null || value === undefined) {
+    return defaultValue;
+  }
+  if (value === "false" || value === "0" || value === "no") {
+    return false;
+  }
+  return true;
+}
+
+/**
+ * @param {any} obj
+ */
+// @ts-ignore
+function log(obj) {
+  console.log(obj);
 }
 
 /**
@@ -17,9 +44,9 @@ function getEnv(name) {
  */
 function props(obj, includeInherited = false, level = 0) {
   const indent = " ".repeat(level * 2);
-  console.log(`${indent}(${typeof obj})`);
+  log(`${indent}(${typeof obj})`);
   Object.getOwnPropertyNames(obj).forEach((name) => {
-    console.log(`${indent}${name}: ${typeof obj[name]}`);
+    log(`${indent}${name}: ${typeof obj[name]}`);
   });
   if (includeInherited) {
     const proto = Object.getPrototypeOf(obj);
@@ -33,5 +60,5 @@ function props(obj, includeInherited = false, level = 0) {
  * @param {any} obj
  */
 function pp(obj) {
-  console.log(JSON.stringify(obj, null, 2));
+  log(JSON.stringify(obj, null, 2));
 }

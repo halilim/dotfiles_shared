@@ -116,6 +116,7 @@ function rails_request() {
       controller_and_action=$(rails_request_find "$method" "$uri_and_format" '\s*\|\s*(\S+)')
       controller=$(echo "$controller_and_action" | cut -d '#' -f 1)
       action=$(echo "$controller_and_action" | cut -d '#' -f 2)
+      color >&2 gray "Controller: $controller, Action: $action"
       # shellcheck disable=SC2012
       file=$(\ls -d {,components/*/}app/controllers/**/"${controller}_controller.rb" | head -n 1)
       line=$(rg --line-number --only-matching "def\s+$action\b" "$file" | head -n 1)
@@ -127,8 +128,9 @@ function rails_request() {
       route_source=$(rails_request_find "$method" "$uri_and_format" '.*\nSource Location\s*\|\s*(.+)')
       gem_name=$(echo "$route_source" | rg '^(\S+)\s+\([\d.]+\)' --only-matching --replace '$1')
       if [[ $gem_name ]]; then
+        color >&2 gray "Route is from gem: $gem_name"
         local gem_path relative_path
-        gem_path=$(bundle info "$name" --path)
+        gem_path=$(bundle info "$gem_name" --path)
         relative_path=$(echo "$route_source" | rg '^\S+\s+\([\d.]+\)\s+(.+)' --only-matching --replace '$1')
         file_and_line="$gem_path/$relative_path"
       else
