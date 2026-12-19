@@ -44,7 +44,8 @@ alias gdtc='git difftool --tool=code'
 # shellcheck disable=SC2139
 alias {gih,git_install_hooks,install_git_hooks}='git config core.hooksPath .githooks'
 
-alias gg="git log -G '\Wchange_regex\W' -- old_or_current_path"
+alias gg='git log -G'
+alias ggp="git log -G '\Wchange_regex\W' -- old_or_current_path"
 # shellcheck disable=SC2139
 alias {glcb,git_last_commit_on_branch}='git rev-parse --verify'
 # shellcheck disable=SC2139

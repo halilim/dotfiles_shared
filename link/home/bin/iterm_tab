@@ -1,5 +1,7 @@
 #!/usr/bin/env osascript -l JavaScript
 
+// Alternative: ~/.oh-my-zsh/plugins/macos/macos.plugin.zsh > tab()
+
 // @ts-ignore
 ObjC.import("stdio");
 
